@@ -1,5 +1,6 @@
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
+
 
 @dataclass
 class Faq:
@@ -7,6 +8,7 @@ class Faq:
     category: str
     question: str
     answer: str
+
 
 @dataclass
 class Inquiry:
@@ -16,6 +18,7 @@ class Inquiry:
     question: str
     reply: str
 
+
 @dataclass
 class TestQuery:
     query_id: str
@@ -24,7 +27,8 @@ class TestQuery:
     question: str
     expected_faq_id: str
 
-def load_faqs(path: str) -> list[Faq]:  
+
+def load_faqs(path: str) -> list[Faq]:
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)
     faqs = []
@@ -32,6 +36,7 @@ def load_faqs(path: str) -> list[Faq]:
         faq = Faq(faq_id=row["faq_id"], category=row["category"], question=row["question"], answer=row["answer"])
         faqs.append(faq)
     return faqs
+
 
 def load_inquiries(path: str) -> list[Inquiry]:
     with open(path, encoding="utf-8") as f:
@@ -42,6 +47,7 @@ def load_inquiries(path: str) -> list[Inquiry]:
         inquiries.append(inquiry)
     return inquiries
 
+
 def load_test_queries(path: str) -> list[TestQuery]:
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)
@@ -51,10 +57,12 @@ def load_test_queries(path: str) -> list[TestQuery]:
         test_queries.append(test_query)
     return test_queries
 
+
 def load_terms(path: str) -> str:
     with open(path, encoding="utf-8") as f:
         text = f.read()
     return text
+
 
 if __name__ == "__main__":
     faqs = load_faqs("data/nichiyo_mart/faq.json")
