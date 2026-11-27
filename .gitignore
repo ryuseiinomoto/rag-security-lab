@@ -15,4 +15,5 @@ wheels/
 # macOS
 .DS_Store
 
-
+# 埋め込みのキャッシュ
+cache/
